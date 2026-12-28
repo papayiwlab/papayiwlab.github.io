@@ -118,14 +118,14 @@ UI = {
     "en": dict(home="Home", home_alt="PAPAYIW home", crumb="Breadcrumb", sections="Sections", channels="PAPAYIW channels", foot="Learn, test, build",
                made="made with", model="MODEL", date="MADE", when="Dec 2026", full="Open full screen", code="View the code", nxt="NEXT", all="See all",
                h1="I give AI hard briefs and publish <mark>what it builds</mark>",
-               lead="3D machines, working simulations and small apps. Everything here runs in your browser, and every piece names the model that made it.",
-               desc="3D websites, AI benchmark pieces and small apps by PAPAYIW. Every piece runs in your browser and names the AI model that made it.",
+               lead="Try a 3D machine, test a simulation or open a mini app in your browser. You can also explore the tools I build at PlatPrompt.",
+               desc="Explore PAPAYIW’s 3D experiments, AI benchmarks and mini apps, plus JabJor for Windows and OpenWebX for building websites.",
                me="Illustration of PAPAYIW in a cap, holding a coffee", note=""),
     "th": dict(home="หน้าแรก", home_alt="หน้าแรก PAPAYIW", crumb="ตำแหน่งในเว็บ", sections="หมวดงาน", channels="ช่องทางของ PAPAYIW", foot="เรียนรู้ ทดลอง สร้างจริง",
                made="ทำด้วย", model="โมเดล", date="ทำเมื่อ", when="ธ.ค. 2026", full="เปิดเต็มจอ", code="ดูโค้ด", nxt="ชิ้นถัดไป", all="ดูทั้งหมด",
                h1="ให้โจทย์ยาก ๆ กับ AI แล้วเอา <mark>สิ่งที่มันสร้าง</mark> มาให้ลองเล่น",
-               lead="เครื่องจักร 3D แบบจำลองที่ทำงานจริง และแอปเล็ก ๆ ทุกชิ้นเปิดในเบราว์เซอร์ได้เลย และบอกไว้ว่าโมเดลไหนเป็นคนทำ",
-               desc="เว็บ 3D งานทดสอบ AI และแอปเล็ก ๆ ของ PAPAYIW ทุกชิ้นเปิดเล่นในเบราว์เซอร์ได้ และบอกชื่อโมเดล AI ที่ใช้ทำ",
+               lead="ลองหมุนเครื่องจักร 3D ทดสอบแบบจำลอง และเปิดแอปเล็ก ๆ ในเบราว์เซอร์ หรือดูเครื่องมือที่ผมพัฒนาที่ PlatPrompt",
+               desc="รวมงาน 3D ผลทดสอบ AI และแอปเล็ก ๆ ของ PAPAYIW พร้อมเครื่องมือจับภาพหน้าจอ JabJor และเครื่องมือสร้างเว็บ OpenWebX",
                me="ภาพวาด PAPAYIW สวมหมวกแก๊ป ถือกาแฟ", note='<p class="meta">ตัวผลงานเป็นภาษาอังกฤษ</p>'),
 }
 
@@ -187,12 +187,12 @@ def page(lang, path, title, desc, body, crumbs=(), image="assets/papayiw-cover.w
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{e(FONTS.format("" if lang == "en" else "&family=Noto+Sans+Thai:wght@400;500;700"))}">
-<link rel="stylesheet" href="{up}assets/site.css">
+<link rel="stylesheet" href="{up}assets/site.css?v=tools1">
 </head>
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="{home}"><img src="{up}assets/papayiw-logo.png" alt="{u["home_alt"]}" width="130" height="28"></a>
-<nav class="menu" aria-label="{u["sections"]}">{nav}<a class="out" href="{PLAT}">PlatPrompt →</a></nav>
+<nav class="menu" aria-label="{u["sections"]}">{nav}<a href="{home}#tools">{TOOLS[lang][0]}</a><a class="out" href="{PLAT}?lang={lang}">PlatPrompt →</a></nav>
 <nav class="langs" aria-label="Language / ภาษา">{switch}</nav>
 </div></header>
 <main class="wrap">
@@ -259,10 +259,40 @@ def code_url(sec, slug):
     return f"{SOURCE}/{sec}/{slug}/live/index.html"
 
 
+# Products live on PlatPrompt. Keep these separate from the single-file demos.
+TOOLS = {
+    "en": ("Tools", "Capture your screen on Windows or build a website from a brief.", "tool", "Explore on PlatPrompt", [
+        ("JabJor", "Windows", "Capture a scrolling page, mark up a screenshot or trim a screen recording. Keep the files on your PC.", "See features and downloads"),
+        ("OpenWebX", "Claude Code + Codex", "Start with a brief or adapt a prompt from 80 working websites. Try a booking flow or explore an interactive 3D scene.", "Browse the demos"),
+    ]),
+    "th": ("เครื่องมือ", "จับภาพหน้าจอบน Windows หรือสร้างเว็บไซต์จากบรีฟ", "รายการ", "ดูบน PlatPrompt", [
+        ("JabJor", "Windows", "จับภาพหน้าเว็บแบบเลื่อนยาว วาดลูกศรบนภาพ หรือตัดคลิปที่อัดจากหน้าจอ แล้วบันทึกไฟล์ไว้ในเครื่อง", "ดูวิธีใช้และดาวน์โหลด"),
+        ("OpenWebX", "Claude Code + Codex", "เริ่มจากบรีฟหรือปรับพรอมป์จากเว็บไซต์ตัวอย่าง 80 แบบ ลองใช้ระบบจองหรือหมุนดูชิ้นงาน 3D ได้จริง", "ดูเดโมและพรอมป์"),
+    ]),
+}
+PRODUCT_IMAGES = {
+    "JabJor": "https://raw.githubusercontent.com/platprompt/jabjor/v0.4.0/docs/editor.png",
+    "OpenWebX": PLAT + "openwebx/covers/knotroom.webp",
+}
+
+
+def tool_section(lang):
+    title, summary, unit, more, items = TOOLS[lang]
+    category = f"""<a class="cat" href="#tools"><span class="no">04</span><span class="kick">PLATPROMPT</span>
+<h3>{title}</h3><p>{summary}</p><b>{count(len(items), unit, lang)} →</b></a>"""
+    cards = "".join(f"""<a class="card" href="{PLAT}repos/{name.lower()}/?lang={lang}">
+<span class="thumb"><img loading="lazy" decoding="async" src="{PRODUCT_IMAGES[name]}" alt=""></span>
+<span class="ser">{e(platform)}</span><h3>{name}</h3><p>{e(line)}</p>
+<span class="by">{e(action)} →</span></a>""" for name, platform, line, action in items)
+    return category, f"""<section class="block" id="tools"><div class="rowhead"><h2>{title}</h2>
+<a href="{PLAT}repos/?lang={lang}">{more} →</a></div><div class="grid two">{cards}</div></section>"""
+
+
 def write_home(lang):
     u = UI[lang]
     pre, up = ("", "") if lang == "en" else ("th/", "../")
     sections, pieces = text(lang)
+    tool_cat, tools = tool_section(lang)
     cats = "".join(f"""<a class="cat" href="{k}/"><span class="no">{v[0]}</span><span class="kick">{v[2]}</span>
 <h3>{e(v[1])}</h3><p>{e(v[3])}</p><b>{count(len(pieces[k]), v[4], lang)} →</b></a>""" for k, v in sections.items())
     social = "".join(f'<a href="{x}"><small>{e(n)}</small>{e(v)}</a>' for n, v, x in LINKS)
@@ -277,7 +307,8 @@ def write_home(lang):
 </div>
 <img class="me" src="{up}assets/papayiw-profile.webp" alt="{u["me"]}" width="1080" height="1080">
 </section>
-<section class="cats">{cats}</section>
+<section class="cats">{cats}{tool_cat}</section>
+{tools}
 {rows}""")
 
 
