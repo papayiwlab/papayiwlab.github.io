@@ -49,7 +49,7 @@ mark { background: var(--accent); color: var(--ink); padding: 0 .18em; box-decor
 .hero .me { width: 100%; justify-self: end; border: 3px solid var(--ink); }
 
 /* category boxes */
-.cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 32px 0 8px; }
+.cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 32px 0 8px; }
 .cat { position: relative; display: block; text-decoration: none; background: var(--paper); border: 3px solid var(--ink); padding: 18px 18px 16px; transition: transform .15s; }
 .cat:first-child { background: var(--accent-soft); }
 .cat:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
@@ -177,3 +177,17 @@ mark { background: var(--accent); color: var(--ink); padding: 0 .18em; box-decor
 }
 :lang(th) mark { white-space: nowrap; }
 @media (max-width: 420px) { .top .menu { gap: 3px; } .menu a { font-size: 12px; padding: 5px; letter-spacing: -.01em; } }
+
+/* PlatPrompt products share the portfolio card layout. */
+#tools { scroll-margin-top: 100px; }
+#tools .thumb { aspect-ratio: 16 / 10; }
+#tools .thumb img { object-position: center; }
+#tools .by { font-family: var(--sans); font-size: 15px; }
+.cats .cat { display: flex; flex-direction: column; align-items: start; }
+.cats .cat b { margin-top: auto; }
+@media (min-width: 601px) and (max-width: 1020px) { .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .cats { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .menu .out { display: none; }
+  #tools .rowhead { flex-wrap: wrap; gap: 8px; }
+}
